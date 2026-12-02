@@ -12,13 +12,24 @@ import Contacto from './paginas/Contacto';
 import Nosotros from './paginas/Nosotros';
 import Blog from './paginas/Blog';
 import DetalleArticulo from './paginas/DetalleArticulo';
-import { productos } from './data/productos'
+import { obtenerProductos } from './servicios/api'
 
 function App() {
+  const [productos, setProductos] = useState([])
+  const [cargandoProductos, setCargandoProductos] = useState(true)
+  const [errorProductos, setErrorProductos] = useState(null)
+
   const [carrito, setCarrito] = useState(() => {
     const guardado = localStorage.getItem('carrito')
     return guardado ? JSON.parse(guardado) : []
   })
+
+  useEffect(() => {
+    obtenerProductos()
+      .then((datos) => setProductos(datos))
+      .catch((err) => setErrorProductos(err))
+      .finally(() => setCargandoProductos(false))
+  }, [])
 
   useEffect(() => {
     localStorage.setItem('carrito', JSON.stringify(carrito))
@@ -67,7 +78,18 @@ function App() {
           <Route
             path="/productos"
             element={
-              <Productos productos={productos} onAgregar={agregarAlCarrito} />
+              cargandoProductos ? (
+                <section className="container py-5">
+                  <p>Cargando productos...</p>
+                </section>
+              ) : errorProductos ? (
+                <section className="container py-5">
+                  <h1 className="text-danger">No se pudieron cargar los productos</h1>
+                  <p>Hubo un problema al conectar con el servidor. Intenta de nuevo más tarde.</p>
+                </section>
+              ) : (
+                <Productos productos={productos} onAgregar={agregarAlCarrito} />
+              )
             }
           />
           <Route

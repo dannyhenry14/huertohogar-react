@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { existeCorreo, existeRun, guardarUsuario } from '../utilidades/usuarios';
+import { registrarApi } from '../servicios/api';
 import regiones from '../data/regiones';
 
 const REGEX_RUN = /^[0-9]{7,8}[0-9kK]$/;
@@ -62,6 +62,8 @@ function CrearUsuario() {
     comuna: '',
   });
   const [errores, setErrores] = useState({});
+  const [errorGeneral, setErrorGeneral] = useState('');
+  const [enviando, setEnviando] = useState(false);
   const navigate = useNavigate();
 
   const manejarCambio = (evento) => {
@@ -76,23 +78,28 @@ function CrearUsuario() {
   const comunasDisponibles =
     regiones.find((r) => r.nombre === datos.region)?.comunas || [];
 
-  const manejarEnvio = (evento) => {
+  const manejarEnvio = async (evento) => {
     evento.preventDefault();
+    setErrorGeneral('');
     const nuevosErrores = validar(datos);
-
-    if (!nuevosErrores.run && existeRun(datos.run)) {
-      nuevosErrores.run = 'Ya existe un usuario con este RUN.';
-    }
-
-    if (!nuevosErrores.correo && existeCorreo(datos.correo)) {
-      nuevosErrores.correo = 'Ya existe un usuario con este correo.';
-    }
-
     setErrores(nuevosErrores);
 
-    if (Object.keys(nuevosErrores).length === 0) {
-      guardarUsuario(datos);
+    if (Object.keys(nuevosErrores).length > 0) {
+      return;
+    }
+
+    setEnviando(true);
+    try {
+      await registrarApi(datos);
       navigate('/iniciar-sesion');
+    } catch (err) {
+      if (err.estado === 409) {
+        setErrorGeneral('Ya existe un usuario con este correo o RUN.');
+      } else {
+        setErrorGeneral('No se pudo conectar con el servidor. Intenta de nuevo.');
+      }
+    } finally {
+      setEnviando(false);
     }
   };
 
@@ -250,8 +257,14 @@ function CrearUsuario() {
           <div className="invalid-feedback">{errores.comuna}</div>
         </div>
 
-        <button type="submit" className="btn btn-success">
-          Crear usuario
+        {errorGeneral && (
+          <div className="alert alert-danger" role="alert">
+            {errorGeneral}
+          </div>
+        )}
+
+        <button type="submit" className="btn btn-success" disabled={enviando}>
+          {enviando ? 'Creando...' : 'Crear usuario'}
         </button>
       </form>
 

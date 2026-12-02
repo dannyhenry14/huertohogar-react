@@ -1,9 +1,44 @@
+import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { productos } from '../data/productos'
+import { obtenerProducto } from '../servicios/api'
 
 function DetalleProducto({ onAgregar }) {
   const { id } = useParams()
-  const producto = productos.find((p) => p.id === Number(id))
+  const [producto, setProducto] = useState(null)
+  const [cargando, setCargando] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    setCargando(true)
+    setError(null)
+    obtenerProducto(id)
+      .then((datos) => setProducto(datos))
+      .catch((err) => {
+        setProducto(null)
+        setError(err)
+      })
+      .finally(() => setCargando(false))
+  }, [id])
+
+  if (cargando) {
+    return (
+      <section className="container py-5">
+        <p>Cargando producto...</p>
+      </section>
+    )
+  }
+
+  if (error && error.estado !== 404) {
+    return (
+      <section className="container py-5">
+        <h1 className="text-danger">No se pudo cargar el producto</h1>
+        <p>Hubo un problema al conectar con el servidor. Intenta de nuevo.</p>
+        <Link to="/productos" className="btn btn-success">
+          Volver a productos
+        </Link>
+      </section>
+    )
+  }
 
   if (!producto) {
     return (

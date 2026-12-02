@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import IniciarSesion from '../paginas/IniciarSesion';
-import { guardarUsuario } from '../utilidades/usuarios';
+import { AuthProvider } from '../contexto/AuthContext';
 
 describe('IniciarSesion', () => {
   afterEach(() => {
@@ -9,20 +9,22 @@ describe('IniciarSesion', () => {
     localStorage.clear();
   });
 
-  it('una contraseña incorrecta muestra el aviso y no guarda ninguna sesión', () => {
-    guardarUsuario({
-      nombre: 'Ana',
-      apellidos: 'Pérez',
-      run: '12345678K',
-      correo: 'ana@duoc.cl',
-      contrasena: '1234',
-    });
+  it('una contraseña incorrecta muestra el aviso y no guarda ninguna sesión', async () => {
+    spyOn(window, 'fetch').and.returnValue(
+      Promise.resolve({
+        ok: false,
+        status: 401,
+        text: () => Promise.resolve(''),
+      })
+    );
 
     const espiaGuardar = spyOn(Storage.prototype, 'setItem');
 
     render(
       <MemoryRouter>
-        <IniciarSesion />
+        <AuthProvider>
+          <IniciarSesion />
+        </AuthProvider>
       </MemoryRouter>
     );
 
@@ -34,7 +36,9 @@ describe('IniciarSesion', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 
-    expect(screen.getByText('Correo o contraseña incorrectos.')).toBeTruthy();
+    expect(
+      await screen.findByText('Correo o contraseña incorrectos.')
+    ).toBeTruthy();
     expect(espiaGuardar).not.toHaveBeenCalled();
   });
 });

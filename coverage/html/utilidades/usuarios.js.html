@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">83.33% </span>
+                <span class="strong">38.88% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>15/18</span>
+                <span class='fraction'>7/18</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">12.5% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>8/8</span>
+                <span class='fraction'>1/8</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">72.72% </span>
+                <span class="strong">18.18% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>8/11</span>
+                <span class='fraction'>2/11</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">83.33% </span>
+                <span class="strong">38.88% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>15/18</span>
+                <span class='fraction'>7/18</span>
             </div>
         
             
@@ -61,7 +61,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line high'></div>
+    <div class='status-line low'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -119,20 +119,14 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -142,37 +136,43 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">const CLAVE_USUARIOS = 'usuarios';
 const CLAVE_SESION = 'sesion';
 &nbsp;
 export function obtenerUsuarios() {
   const guardado = localStorage.getItem(CLAVE_USUARIOS);
-  return guardado ? JSON.parse(guardado) : [];
+  return guardado ? <span class="branch-0 cbranch-no" title="branch not covered" >JSON.parse(guardado) </span>: [];
 }
 &nbsp;
 export function guardarUsuario(usuario) {
@@ -181,8 +181,8 @@ export function guardarUsuario(usuario) {
   localStorage.setItem(CLAVE_USUARIOS, JSON.stringify(usuarios));
 }
 &nbsp;
-export function existeRun(run) {
-  return obtenerUsuarios().some(
+export function <span class="fstat-no" title="function not covered" >existeRun(</span>run) {
+<span class="cstat-no" title="statement not covered" >  return obtenerUsuarios().some(</span>
 <span class="fstat-no" title="function not covered" >    (u</span>) =&gt; <span class="cstat-no" title="statement not covered" >u.run.toUpperCase() === run.toUpperCase()</span>
   );
 }
@@ -193,32 +193,32 @@ export function <span class="fstat-no" title="function not covered" >existeCorre
   );
 }
 &nbsp;
-export function buscarUsuario(correo, contrasena) {
-  return (
+export function <span class="fstat-no" title="function not covered" >buscarUsuario(</span>correo, contrasena) {
+<span class="cstat-no" title="statement not covered" >  return (</span>
     obtenerUsuarios().find(
-      (u) =&gt;
-        u.correo.toLowerCase() === correo.toLowerCase() &amp;&amp;
+<span class="fstat-no" title="function not covered" >      (u</span>) =&gt;
+<span class="cstat-no" title="statement not covered" >        u.correo.toLowerCase() === correo.toLowerCase() &amp;&amp;</span>
         u.contrasena === contrasena
     ) || null
   );
 }
 &nbsp;
-export function guardarSesion(usuario) {
-  const sesion = {
+export function <span class="fstat-no" title="function not covered" >guardarSesion(</span>usuario) {
+  const sesion = <span class="cstat-no" title="statement not covered" >{</span>
     nombre: usuario.nombre,
     apellidos: usuario.apellidos,
     correo: usuario.correo,
   };
-  localStorage.setItem(CLAVE_SESION, JSON.stringify(sesion));
+<span class="cstat-no" title="statement not covered" >  localStorage.setItem(CLAVE_SESION, JSON.stringify(sesion));</span>
 }
 &nbsp;
-export function obtenerSesion() {
-  const guardada = localStorage.getItem(CLAVE_SESION);
-  return guardada ? JSON.parse(guardada) : null;
+export function <span class="fstat-no" title="function not covered" >obtenerSesion(</span>) {
+  const guardada = <span class="cstat-no" title="statement not covered" >localStorage.getItem(CLAVE_SESION);</span>
+<span class="cstat-no" title="statement not covered" >  return guardada ? JSON.parse(guardada) : null;</span>
 }
 &nbsp;
-export function cerrarSesion() {
-  localStorage.removeItem(CLAVE_SESION);
+export function <span class="fstat-no" title="function not covered" >cerrarSesion(</span>) {
+<span class="cstat-no" title="statement not covered" >  localStorage.removeItem(CLAVE_SESION);</span>
 }</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
@@ -226,7 +226,7 @@ export function cerrarSesion() {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-10-14T01:01:50.760Z
+                at 2026-12-02T01:02:31.555Z
             </div>
         <script src="../prettify.js"></script>
         <script>
