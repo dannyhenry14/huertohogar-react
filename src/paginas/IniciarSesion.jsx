@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { buscarUsuario, guardarSesion } from '../utilidades/usuarios';
+import { useAuth } from '../contexto/AuthContext';
 
 function IniciarSesion() {
   const [datos, setDatos] = useState({ correo: '', contrasena: '' });
   const [errores, setErrores] = useState({});
+  const [cargando, setCargando] = useState(false);
+  const { iniciarSesion } = useAuth();
   const navigate = useNavigate();
 
   const manejarCambio = (evento) => {
@@ -12,7 +14,7 @@ function IniciarSesion() {
     setDatos({ ...datos, [name]: value });
   };
 
-  const manejarEnvio = (evento) => {
+  const manejarEnvio = async (evento) => {
     evento.preventDefault();
     const nuevosErrores = {};
 
@@ -24,18 +26,26 @@ function IniciarSesion() {
       nuevosErrores.contrasena = 'La contraseña es obligatoria.';
     }
 
-    if (Object.keys(nuevosErrores).length === 0) {
-      const usuario = buscarUsuario(datos.correo.trim(), datos.contrasena);
-
-      if (usuario) {
-        guardarSesion(usuario);
-        navigate('/');
-      } else {
-        nuevosErrores.general = 'Correo o contraseña incorrectos.';
-      }
+    if (Object.keys(nuevosErrores).length > 0) {
+      setErrores(nuevosErrores);
+      return;
     }
 
-    setErrores(nuevosErrores);
+    setCargando(true);
+    try {
+      await iniciarSesion(datos.correo.trim(), datos.contrasena);
+      navigate('/');
+    } catch (error) {
+      if (error.estado === 401) {
+        nuevosErrores.general = 'Correo o contraseña incorrectos.';
+      } else {
+        nuevosErrores.general =
+          'No se pudo conectar con el servidor. Intenta más tarde.';
+      }
+      setErrores(nuevosErrores);
+    } finally {
+      setCargando(false);
+    }
   };
 
   return (
@@ -77,8 +87,8 @@ function IniciarSesion() {
           <div className="invalid-feedback">{errores.contrasena}</div>
         </div>
 
-        <button type="submit" className="btn btn-success">
-          Iniciar sesión
+        <button type="submit" className="btn btn-success" disabled={cargando}>
+          {cargando ? 'Ingresando...' : 'Iniciar sesión'}
         </button>
       </form>
 

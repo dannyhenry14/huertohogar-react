@@ -1,10 +1,9 @@
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { cerrarSesion, obtenerSesion } from '../utilidades/usuarios'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useAuth } from '../contexto/AuthContext'
 
 function Navbar() {
-  useLocation()
   const navigate = useNavigate()
-  const sesion = obtenerSesion()
+  const { sesion, cerrarSesion } = useAuth()
 
   const manejarCerrarSesion = () => {
     cerrarSesion()
@@ -67,7 +66,10 @@ function Navbar() {
             {sesion ? (
               <>
                 <li className="nav-item d-flex align-items-center">
-                  <span className="navbar-text me-lg-3">Hola, {sesion.nombre}</span>
+                  <span className="navbar-text me-lg-3">
+                    Hola, {sesion.nombre}
+                    {sesion.rol === 'ADMIN' ? ' (admin)' : ''}
+                  </span>
                 </li>
                 <li className="nav-item d-flex align-items-center">
                   <button

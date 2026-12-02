@@ -54,6 +54,10 @@ function App() {
     )
   }
 
+  function vaciarCarrito() {
+    setCarrito([])
+  }
+
   return (
     <div className="d-flex flex-column min-vh-100">
       <Navbar />
@@ -71,26 +75,26 @@ function App() {
             element={<DetalleProducto onAgregar={agregarAlCarrito} />}
           />
 
-          <Route 
-            path="/iniciar-sesion" element={<IniciarSesion />} 
+          <Route
+            path="/iniciar-sesion" element={<IniciarSesion />}
           />
 
-          <Route 
-            path="/crear-usuario" element={<CrearUsuario />} 
+          <Route
+            path="/crear-usuario" element={<CrearUsuario />}
           />
 
-          <Route 
-            path="/contacto" element={<Contacto />} 
+          <Route
+            path="/contacto" element={<Contacto />}
           />
 
-          <Route 
-            path="/nosotros" element={<Nosotros />} 
+          <Route
+            path="/nosotros" element={<Nosotros />}
           />
-          <Route 
-            path="/blog" element={<Blog />} 
+          <Route
+            path="/blog" element={<Blog />}
           />
-          <Route 
-            path="/blog/:id" element={<DetalleArticulo />} 
+          <Route
+            path="/blog/:id" element={<DetalleArticulo />}
           />
           <Route
             path="/carrito"
@@ -99,6 +103,7 @@ function App() {
                 carrito={carrito}
                 onEliminar={eliminarDelCarrito}
                 onCambiarCantidad={cambiarCantidad}
+                onVaciar={vaciarCarrito}
               />
             }
           />

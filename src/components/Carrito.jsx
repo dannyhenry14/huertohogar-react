@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { obtenerSesion } from '../utilidades/usuarios'
+import { useAuth } from '../contexto/AuthContext'
 
 function Carrito({ carrito, onEliminar, onCambiarCantidad, onVaciar }) {
   const [compraRealizada, setCompraRealizada] = useState(false)
+  const { estaLogueado } = useAuth()
   const navigate = useNavigate()
 
   const total = carrito.reduce(
@@ -12,7 +13,7 @@ function Carrito({ carrito, onEliminar, onCambiarCantidad, onVaciar }) {
   )
 
   const manejarCompra = () => {
-    if (!obtenerSesion()) {
+    if (!estaLogueado) {
       navigate('/iniciar-sesion')
       return
     }
