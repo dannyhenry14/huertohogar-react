@@ -3,7 +3,7 @@ import { useAuth } from '../contexto/AuthContext'
 
 function Navbar() {
   const navigate = useNavigate()
-  const { sesion, cerrarSesion } = useAuth()
+  const { sesion, esAdmin, cerrarSesion } = useAuth()
 
   const manejarCerrarSesion = () => {
     cerrarSesion()
@@ -62,6 +62,14 @@ function Navbar() {
                 Contacto
               </NavLink>
             </li>
+
+            {esAdmin && (
+              <li className="nav-item">
+                <NavLink className="nav-link" to="/admin/productos">
+                  Administrar
+                </NavLink>
+              </li>
+            )}
 
             {sesion ? (
               <>

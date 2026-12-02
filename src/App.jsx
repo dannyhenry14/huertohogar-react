@@ -12,6 +12,8 @@ import Contacto from './paginas/Contacto';
 import Nosotros from './paginas/Nosotros';
 import Blog from './paginas/Blog';
 import DetalleArticulo from './paginas/DetalleArticulo';
+import RutaProtegida from './components/RutaProtegida'
+import AdministrarProductos from './paginas/AdministrarProductos'
 import { obtenerProductos } from './servicios/api'
 
 function App() {
@@ -117,6 +119,14 @@ function App() {
           />
           <Route
             path="/blog/:id" element={<DetalleArticulo />}
+          />
+          <Route
+            path="/admin/productos"
+            element={
+              <RutaProtegida soloAdmin>
+                <AdministrarProductos />
+              </RutaProtegida>
+            }
           />
           <Route
             path="/carrito"
